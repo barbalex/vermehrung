@@ -52,6 +52,8 @@ Found during the 2026-11-13 codebase survey. Work top to bottom.
 
 ## Scratch
 
+- [x] Fixed interrupted filter-tab navigation by keying the form's Suspense boundary by the active tab. `e2e/search-params.spec.ts` switches back to Kultur while Herkunft is still loading and checks that the Kultur field and tab URL return.
+
 - [x] Fixed the Kultur split-pane crash reported in 1.25.55. Pressing Back while the Bedarf list was still loading revived a disposed Allotment layout. The data pane now resets its Suspense boundary when the form type changes. The interrupted-navigation regression in `e2e/object-lists.spec.ts` failed with the reported `isViewVisible` stack before the fix and passes after it.
 
 - Updated the DOM test dependencies to jest-dom 8.0.0 and jsdom 31.0.1 without changing TypeScript. On Node 24, jsdom requires 24.15.0 or later.

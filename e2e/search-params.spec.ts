@@ -85,7 +85,7 @@ const fullSync = () => ({
   user_role: [{ id: ROLE_ID, name: 'benutzer', sort: 1 }],
 })
 
-test('filter state is linkable via search params', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   test.setTimeout(120_000)
 
   await page.route('**/identitytoolkit.googleapis.com/**', (route) => {
@@ -168,7 +168,37 @@ test('filter state is linkable via search params', async ({ page }) => {
   })
   // a clean boot keeps a clean url
   await expect(page).toHaveURL(/\/Vermehrung\/Arten$/)
+})
 
+test('switching back restores the Kultur filter while Herkunft is loading', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Filter', exact: true }).click()
+  const kultur = page.getByRole('tab', { name: 'Kultur', exact: true })
+  await kultur.click()
+  const field = page.getByRole('spinbutton', { name: 'von Anzahl Individuen' })
+  await expect(field).toBeVisible()
+
+  const moduleUrl = '**/src/components/Data/Herkunft/index.tsx*'
+  const { promise, resolve } = Promise.withResolvers<void>()
+  await page.route(moduleUrl, async (route) => {
+    await promise
+    await route.continue()
+  })
+  try {
+    const loading = page.waitForRequest(moduleUrl)
+    await page.getByRole('tab', { name: 'Herkunft', exact: true }).click()
+    await loading
+    await expect(field).toBeHidden()
+    await kultur.click()
+    await expect(field).toBeVisible()
+    await expect(page).toHaveURL(/ftab=kultur$/)
+  } finally {
+    resolve()
+  }
+})
+
+test('filter state is linkable via search params', async ({ page }) => {
   await test.step('opening the pane and editing a field write params', async () => {
     await page.getByRole('button', { name: 'Filter', exact: true }).click()
     await expect(page.getByText('Art Filter')).toBeVisible()

@@ -185,7 +185,12 @@ export const Filter = () => {
             />
           </Tabs>
         </div>
-        <Suspense fallback={<Fallback />}>{form}</Suspense>
+        <Suspense
+          key={activeTab}
+          fallback={<Fallback />}
+        >
+          {form}
+        </Suspense>
       </div>
     </ErrorBoundary>
   )
