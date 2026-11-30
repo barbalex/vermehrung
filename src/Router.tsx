@@ -9,6 +9,7 @@ import {
 import { RouterProvider } from 'react-router/dom'
 
 import { Layout } from './components/Layout.tsx'
+import { SearchSyncController } from './components/SearchSyncController.tsx'
 // statically imported on purpose: as the errorElement it must load when
 // route chunks fail (stale deploy) - a lazy boundary 404s exactly then
 import { RouterErrorBoundary } from './components/shared/RouterErrorBoundary.tsx'
@@ -330,5 +331,10 @@ export const Router = () => {
     ),
   )
 
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <SearchSyncController router={router} />
+      <RouterProvider router={router} />
+    </>
+  )
 }

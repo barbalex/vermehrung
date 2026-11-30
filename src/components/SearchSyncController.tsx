@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router'
+import type { createBrowserRouter } from 'react-router'
 
 import {
   applySearchParams,
@@ -11,20 +11,23 @@ import {
 // subscribe to the router for search params: components read and write
 // atoms, so param writes cannot fan re-renders out into the data
 // components.
-export const SearchSyncController = () => {
-  const { search } = useLocation()
-
-  // url -> atoms on every location change (boot, back/forward,
-  // in-app navigation). Runs before the persisted atoms hydrate: values
-  // it sets are dirty-marked and win over the persisted ones.
+export const SearchSyncController = ({
+  router,
+}: {
+  router: ReturnType<typeof createBrowserRouter>
+}) => {
   useEffect(() => {
-    applySearchParams(search)
-  }, [search])
-
-  // atoms -> url, armed once the persisted atoms hydrated
-  useEffect(() => {
+    let location = router.state.location
+    applySearchParams(location.search)
     initSearchParamsSync()
-  }, [])
+    // A push followed by Back can commit both locations before React renders
+    // either. An effect keyed by the rendered search would miss both.
+    return router.subscribe((state) => {
+      if (state.location === location) return
+      location = state.location
+      applySearchParams(location.search)
+    })
+  }, [router])
 
   return null
 }
