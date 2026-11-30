@@ -52,6 +52,8 @@ Found during the 2026-11-13 codebase survey. Work top to bottom.
 
 ## Scratch
 
+- Updated the DOM test dependencies to jest-dom 8.0.0 and jsdom 31.0.1 without changing TypeScript. On Node 24, jsdom requires 24.15.0 or later.
+
 get Sammel-Lieferung/lieferschein to work again?
 
 ---
