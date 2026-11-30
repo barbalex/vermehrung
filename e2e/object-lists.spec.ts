@@ -155,7 +155,7 @@ const fullSync = () => ({
   user_role: [{ id: ROLE_ID, name: 'benutzer', sort: 1 }],
 })
 
-test('object urls render apf2-style object lists', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   test.setTimeout(120_000)
 
   await page.route('**/identitytoolkit.googleapis.com/**', (route) => {
@@ -234,7 +234,39 @@ test('object urls render apf2-style object lists', async ({ page }) => {
   })
   await page.goto('/Vermehrung/Arten')
   await expect(page.getByText(ARTNAME).first()).toBeVisible({ timeout: 60_000 })
+})
 
+test('Back restores the Kultur form during a pending Bedarf navigation', async ({
+  page,
+}) => {
+  const kultur = `/Vermehrung/Gaerten/${GARTEN_ID}/Kulturen/${KULTUR2_ID}`
+  await page.goto(`${kultur}/Kultur`)
+  const field = page.getByRole('spinbutton', { name: 'von Anzahl Individuen' })
+  await expect(field).toBeVisible({ timeout: 30_000 })
+
+  const moduleUrl = '**/src/components/Data/Bedarfe/index.tsx*'
+  const { promise, resolve } = Promise.withResolvers<void>()
+  await page.route(moduleUrl, async (route) => {
+    await promise
+    await route.continue()
+  })
+  try {
+    const loading = page.waitForRequest(moduleUrl)
+    await page.evaluate((path) => {
+      history.pushState(null, '', path)
+      dispatchEvent(new PopStateEvent('popstate'))
+    }, `${kultur}/Bedarf`)
+    await loading
+    await expect(field).toBeHidden()
+    await page.goBack()
+    await expect(page).toHaveURL(`${kultur}/Kultur`)
+    await expect(field).toBeVisible()
+  } finally {
+    resolve()
+  }
+})
+
+test('object urls render apf2-style object lists', async ({ page }) => {
   const trail = page.locator('nav[aria-label="Pfad"]')
 
   await test.step('art object url renders the object list', async () => {

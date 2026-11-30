@@ -3,6 +3,7 @@ import { Allotment } from 'allotment'
 import { useAtomValue } from 'jotai'
 
 import {
+  activeFormAtom,
   singleColumnViewAtom,
   widthInPercentOfScreenAtom,
   filterShowAtom,
@@ -17,6 +18,7 @@ import { ErrorBoundary } from '../../components/shared/ErrorBoundary.tsx'
 import styles from './Vermehrung.module.css'
 
 export const Vermehrung = () => {
+  const activeForm = useAtomValue(activeFormAtom)
   const singleColumnView = useAtomValue(singleColumnViewAtom)
   const widthInPercentOfScreen = useAtomValue(widthInPercentOfScreenAtom)
   const showFilter = useAtomValue(filterShowAtom)
@@ -73,7 +75,12 @@ export const Vermehrung = () => {
           preferredSize={formWidth}
           minSize={minSizeForm}
         >
-          <Suspense fallback={<Fallback />}>
+          {/* A cold form navigation must not suspend and later revive the
+              previous form's disposed Allotment layout on browser Back. */}
+          <Suspense
+            key={showFilter ? 'filter' : activeForm}
+            fallback={<Fallback />}
+          >
             <ErrorBoundary>
               {showFilter ?
                 <Filter />

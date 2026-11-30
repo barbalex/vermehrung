@@ -52,6 +52,8 @@ Found during the 2026-11-13 codebase survey. Work top to bottom.
 
 ## Scratch
 
+- [x] Fixed the Kultur split-pane crash reported in 1.25.55. Pressing Back while the Bedarf list was still loading revived a disposed Allotment layout. The data pane now resets its Suspense boundary when the form type changes. The interrupted-navigation regression in `e2e/object-lists.spec.ts` failed with the reported `isViewVisible` stack before the fix and passes after it.
+
 - Updated the DOM test dependencies to jest-dom 8.0.0 and jsdom 31.0.1 without changing TypeScript. On Node 24, jsdom requires 24.15.0 or later.
 
 get Sammel-Lieferung/lieferschein to work again?
