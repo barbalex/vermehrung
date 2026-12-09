@@ -4,10 +4,12 @@ import Button from '@mui/material/Button'
 import LinearProgress from '@mui/material/LinearProgress'
 
 import { isPrintAtom } from '../../store/index.ts'
+import { appBarBackgroundColor } from '../../utils/materialTheme.ts'
 import { version as appVersion } from '../../../package.json'
 
 import styles from './index.module.css'
 
+const bannerStyle = { backgroundColor: appBarBackgroundColor }
 const DISMISSED_KEY = 'versionCheckDismissedVersion'
 const UPDATE_PENDING_KEY = 'versionCheckUpdatePending'
 const RECHECK_INTERVAL_MS = 15 * 60 * 1000
@@ -192,6 +194,7 @@ export const VersionCheck = () => {
       <div
         className={styles.banner}
         role="status"
+        style={bannerStyle}
       >
         <div className={styles.text}>{`App wird aktualisiert …`}</div>
         <LinearProgress
@@ -208,6 +211,7 @@ export const VersionCheck = () => {
     <div
       className={styles.banner}
       role="alert"
+      style={bannerStyle}
     >
       <div className={styles.text}>
         {`Eine neue Version (${availableVersion}) von vermehrung.ch ist verfügbar. Die laufende Version (${appVersion}) ist veraltet und kann Fehler verursachen.`}

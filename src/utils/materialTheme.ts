@@ -1,9 +1,11 @@
 import { createTheme } from '@mui/material/styles'
 import { orange, purple } from '@mui/material/colors'
 
+export const appBarBackgroundColor = purple[900]
+
 export const lightTheme = createTheme({
   palette: {
-    primary: { main: purple[900] },
+    primary: { main: appBarBackgroundColor },
     secondary: { main: orange[900] },
   },
 })
@@ -25,7 +27,7 @@ export const darkTheme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         colorPrimary: {
-          backgroundColor: purple[900],
+          backgroundColor: appBarBackgroundColor,
           color: '#fff',
         },
       },
