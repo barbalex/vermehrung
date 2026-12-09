@@ -114,6 +114,9 @@
   "overrides": {
     "@grpc/grpc-js": "^1.13.6",
     "re2": "^1.27.1",
+    "cross-spawn": "7.1.2",
+    "tar": "8.1.6",
+    "websocket-driver": "0.8.3",
     "gaxios": {
       "uuid": "11.1.1"
     }
